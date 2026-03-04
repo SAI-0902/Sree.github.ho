@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Will You Be My Valentine?</title>
+    <meta charset="UTF-8">
+    <style>
+        body {
+            text-align: center;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #ff758c, #ff7eb3);
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        h1 {
+            margin-top: 80px;
+            color: white;
+            font-size: 38px;
+        }
+
+        p {
+            color: white;
+            font-size: 22px;
+        }
+
+        button {
+            padding: 12px 25px;
+            font-size: 18px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            margin: 15px;
+        }
+
+        #yesBtn {
+            background-color: #ff2e63;
+            color: white;
+        }
+
+        #noBtn {
+            background-color: #333;
+            color: white;
+            position: absolute;
+        }
+
+        #message {
+            display: none;
+            font-size: 28px;
+            color: white;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+
+<h1 id="title"></h1>
+<p>I made something cute for you 😊</p>
+<p>Will you be my Valentine? 💖</p>
+
+<button id="yesBtn" onclick="sayYes()">YES ❤️</button>
+<button id="noBtn" onmouseover="moveNo()">NO 💔</button>
+
+<div id="message">Yayyy! 💕 You made me the happiest person alive! 💘</div>
+
+<script>
+    const params = new URLSearchParams(window.location.search);
+    const myName = params.get("name") || "Someone";
+    const valentineName = params.get("valentineName") || "My Love";
+
+    document.getElementById("title").innerText =
+        valentineName + ", will you be my Valentine? 💖\n\nWith Love,\n" + myName;
+
+    function sayYes() {
+        document.getElementById("message").style.display = "block";
+    }
+
+    function moveNo() {
+        const btn = document.getElementById("noBtn");
+        const x = Math.random() * window.innerWidth;
+        const y = Math.random() * window.innerHeight;
+        btn.style.left = x + "px";
+        btn.style.top = y + "px";
+    }
+</script>
+
+</body>
+</html>
